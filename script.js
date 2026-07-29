@@ -20,9 +20,8 @@ const questionText = document.getElementById("question-text");
 const progressEl = document.getElementById("progress");
 const quizScreen = document.getElementById("quiz-screen");
 const resultScreen = document.getElementById("result-screen");
-const resultEyebrow = document.getElementById("result-eyebrow");
-const resultText = document.getElementById("result-text");
 const restartBtn = document.getElementById("restart-btn");
+const terminalStatus = document.getElementById("terminal-status");
 
 function nextQuestionIndex(fromIndex) {
   let i = fromIndex;
@@ -46,13 +45,15 @@ function showQuestion(index) {
   const q = questions[index];
   questionText.textContent = q.text;
   progressEl.textContent = `question ${index + 1} of ${questions.length}`;
+  terminalStatus.textContent = "awaiting input from user...";
+  terminalStatus.classList.remove("verdict");
 }
 
 function showResult(isShower) {
   quizScreen.classList.add("hidden");
   resultScreen.classList.remove("hidden");
-  resultEyebrow.textContent = isShower ? "the verdict" : "the verdict";
-  resultText.textContent = isShower ? SHOWER_RESULT : NO_SHOWER_RESULT;
+  terminalStatus.textContent = isShower ? SHOWER_RESULT : NO_SHOWER_RESULT;
+  terminalStatus.classList.add("verdict");
 }
 
 function handleAnswer(answer) {
@@ -79,10 +80,68 @@ function restart() {
   showQuestion(0);
 }
 
-document.querySelectorAll(".option-btn").forEach((btn) => {
+document.querySelectorAll(".quiz-btn").forEach((btn) => {
   btn.addEventListener("click", () => handleAnswer(btn.dataset.answer));
 });
 
 restartBtn.addEventListener("click", restart);
 
 showQuestion(0);
+
+// ---------- visitor counter ----------
+
+const COUNTER_BASE = 487;
+const storedCount = parseInt(localStorage.getItem("shower-visit-count") || "0", 10);
+const visitCount = storedCount > 0 ? storedCount + 1 : COUNTER_BASE;
+localStorage.setItem("shower-visit-count", String(visitCount));
+
+const paddedCount = String(visitCount).padStart(6, "0");
+const marqueeCount = document.getElementById("marquee-count");
+if (marqueeCount) {
+  marqueeCount.textContent = paddedCount;
+}
+
+// ---------- taskbar clock ----------
+
+function updateClock() {
+  const clockEl = document.getElementById("taskbar-clock");
+  const now = new Date();
+  let hours = now.getHours();
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+  const ampm = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12 || 12;
+  clockEl.textContent = `${hours}:${minutes} ${ampm}`;
+}
+
+updateClock();
+setInterval(updateClock, 1000 * 30);
+
+// ---------- guestbook ----------
+
+const guestbookForm = document.getElementById("guestbook-form");
+const guestbookName = document.getElementById("guestbook-name");
+const guestbookEntries = document.getElementById("guestbook-entries");
+
+const GUESTBOOK_REACTIONS = [
+  "showered immediately. thank you for your service.",
+  "did not shower. rebel.",
+  "bookmarked this on my Trapper Keeper.",
+  "told 3 friends about this site via AIM.",
+  "still thinking about it tbh.",
+];
+
+guestbookForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = guestbookName.value.trim();
+  if (!name) return;
+
+  const reaction = GUESTBOOK_REACTIONS[Math.floor(Math.random() * GUESTBOOK_REACTIONS.length)];
+  const entry = document.createElement("li");
+  const strong = document.createElement("strong");
+  strong.textContent = `${name}:`;
+  entry.appendChild(strong);
+  entry.appendChild(document.createTextNode(` ${reaction}`));
+  guestbookEntries.prepend(entry);
+
+  guestbookName.value = "";
+});

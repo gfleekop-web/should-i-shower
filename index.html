@@ -3,27 +3,153 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Should You Shower?</title>
+  <title>ShouldYouShower.com — Microsoft Internet Explorer</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="card">
-    <div id="quiz-screen">
-      <p class="eyebrow">the quiz</p>
-      <h1 id="question-text"></h1>
-      <div class="options">
-        <button class="option-btn" data-answer="yes">Yes</button>
-        <button class="option-btn" data-answer="no">No</button>
-      </div>
-      <div class="progress" id="progress"></div>
-    </div>
+  <div class="desktop">
+    <div class="browser-window">
 
-    <div id="result-screen" class="hidden">
-      <p class="eyebrow" id="result-eyebrow"></p>
-      <h1 id="result-text"></h1>
-      <button id="restart-btn">Take it again</button>
+      <div class="title-bar">
+        <div class="title-bar-left">
+          <span class="title-icon"></span>
+          <span class="title-text">ShouldYouShower.com — Microsoft Internet Explorer</span>
+        </div>
+        <div class="title-bar-buttons">
+          <button class="win-btn" aria-label="Minimize">_</button>
+          <button class="win-btn" aria-label="Maximize">&#9633;</button>
+          <button class="win-btn win-close" aria-label="Close">&times;</button>
+        </div>
+      </div>
+
+      <div class="menu-bar">
+        <span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Hygiene</span><span>Help</span>
+      </div>
+
+      <div class="toolbar">
+        <button class="tb-btn" disabled>&#9664; Back</button>
+        <button class="tb-btn" disabled>Forward &#9654;</button>
+        <button class="tb-btn">&#10006; Stop</button>
+        <button class="tb-btn">&#8635; Refresh</button>
+        <button class="tb-btn">&#8962; Home</button>
+        <span class="address-label">Address</span>
+        <input class="address-bar" type="text" value="http://www.shouldyoushower.com/index.htm" readonly />
+      </div>
+
+      <div class="page-content">
+
+        <header class="site-header">
+          <h1 class="site-title">SHOULD YOU SHOWER?</h1>
+          <p class="site-tagline">*~*~* the #1 site on the WORLD WIDE WEB for personal freshness decisions *~*~*</p>
+        </header>
+
+        <div class="marquee-bar">
+          <div class="marquee-track">
+            <span>this site is BEST VIEWED at 800x600 &lt;&lt;&lt; you have been visitor number <span id="marquee-count">000487</span> &lt;&lt;&lt; PLEASE SIGN MY GUESTBOOK &lt;&lt;&lt; the answer is almost always YES &gt;&gt;&gt;</span>
+          </div>
+        </div>
+
+        <div class="content-body">
+
+          <aside class="sidebar">
+            <div class="motto-box">
+              <p class="motto-1">is an everything shower on the horizon 4 today? answer the quiz to find out</p>
+            </div>
+
+            <nav class="nav-box">
+              <p class="nav-heading">NAVIGATION!!</p>
+              <ul>
+                <li><a href="#quiz-box">&raquo; Take The Quiz</a></li>
+                <li><a href="#facts-box">&raquo; Shower Facts</a></li>
+                <li><a href="#guestbook-box">&raquo; Guestbook</a></li>
+                <li><a href="#">&raquo; Cool Links</a></li>
+                <li><a href="#">&raquo; Hygiene Webring</a></li>
+              </ul>
+            </nav>
+          </aside>
+
+          <main class="main-col">
+
+            <section class="quiz-box" id="quiz-box">
+              <h2>THE OFFICIAL SHOWER QUIZ&trade;</h2>
+              <p class="quiz-sub">don't be shy ...send this to that one friend</p>
+
+              <div id="quiz-screen">
+                <p class="q-count" id="progress"></p>
+                <p class="question-text" id="question-text"></p>
+                <div class="options">
+                  <button class="quiz-btn" data-answer="yes">YES</button>
+                  <button class="quiz-btn" data-answer="no">NO</button>
+                </div>
+              </div>
+
+              <div id="result-screen" class="hidden">
+                <p class="result-caption">(results are 100% scientific)</p>
+                <button id="restart-btn">TAKE IT AGAIN!!!</button>
+              </div>
+
+              <div class="terminal-box">
+                <p class="terminal-line" id="terminal-text">PRESS THE BUTTON<br /><span class="terminal-status" id="terminal-status">awaiting input from user...</span></p>
+              </div>
+            </section>
+
+            <div class="info-row" id="facts-box">
+              <div class="fax-box">
+                <h3>SHOWER FAX!</h3>
+                <ul>
+                  <li>The average person thinks about showering 4x before doing it.</li>
+                  <li>"Just a rinse" counts. We are not the police.</li>
+                  <li>Dry shampoo is a LOAN, not a payment.</li>
+                </ul>
+              </div>
+              <div class="tip-box">
+                <h3>TODAY'S TIP</h3>
+                <p>If you are reading a website to decide whether to shower, you have already answered the question.</p>
+              </div>
+            </div>
+
+            <div class="guestbook-box" id="guestbook-box">
+              <h3>&#128214; SIGN MY GUESTBOOK</h3>
+              <form id="guestbook-form">
+                <input type="text" id="guestbook-name" placeholder="ur name here" autocomplete="off" />
+                <button type="submit">Sign It</button>
+              </form>
+              <ul class="guestbook-entries" id="guestbook-entries">
+                <li><strong>xXx_dave_xXx:</strong> cool site, showered because of u</li>
+                <li><strong>marge1954:</strong> how do i make the letters stop moving</li>
+                <li><strong>SkaterBoi99:</strong> i took the quiz 9 times and got YES every time. rigged?</li>
+              </ul>
+            </div>
+
+            <div class="badges-row">
+              <span class="badge badge-yellow">NETSCAPE NOW!</span>
+              <span class="badge badge-blue">MADE ON A MAC</span>
+              <span class="badge badge-red">NO FRAMES ZONE</span>
+              <span class="badge badge-yellow2">Y2K READY</span>
+              <span class="badge badge-cyan">SOAP APPROVED</span>
+            </div>
+
+            <p class="footer-text">
+              made by gilifromphilly
+            </p>
+
+          </main>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span id="status-left">Done — 4 items remaining (loading soap.gif)</span>
+        <span id="status-right">&#127760; Internet zone</span>
+      </div>
+
     </div>
-  </main>
+  </div>
+
+  <div class="taskbar">
+    <button class="start-btn">&#8862; Start</button>
+    <div class="taskbar-item">&#127760; ShouldYouShower.com — Micro...</div>
+    <div class="taskbar-clock" id="taskbar-clock">3:47 AM</div>
+  </div>
 
   <script src="script.js"></script>
 </body>
