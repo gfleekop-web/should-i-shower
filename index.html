@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Should You Shower?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <div id="quiz-screen">
+      <p class="eyebrow">the quiz</p>
+      <h1 id="question-text"></h1>
+      <div class="options">
+        <button class="option-btn" data-answer="yes">Yes</button>
+        <button class="option-btn" data-answer="no">No</button>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <div id="result-screen" class="hidden">
+      <p class="eyebrow" id="result-eyebrow"></p>
+      <h1 id="result-text"></h1>
+      <button id="restart-btn">Take it again</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
